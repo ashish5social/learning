@@ -1,0 +1,5 @@
+target/
+*.class
+
+# Contains Salesforce OAuth credentials — never commit this
+src/test/resources/config.properties

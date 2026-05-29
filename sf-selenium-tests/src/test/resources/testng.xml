@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    testng.xml — defines what tests to run and how.
+    This is equivalent to running: pytest tests/ in Python/Playwright.
+
+    Run everything:          mvn test
+    Run UI tests only:       mvn test -Dtest=AccountCreationTest
+    Run API tests only:      mvn test -Dtest=AccountApiTest
+-->
+<suite name="Salesforce Test Suite" verbose="1">
+
+    <!-- UI tests: Selenium + Chrome browser -->
+    <test name="Account Creation UI Tests">
+        <classes>
+            <class name="tests.AccountCreationTest"/>
+        </classes>
+    </test>
+
+    <!-- API tests: RestAssured, no browser required -->
+    <test name="Account Creation API Tests">
+        <classes>
+            <class name="api.AccountApiTest"/>
+        </classes>
+    </test>
+
+</suite>
