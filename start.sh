@@ -1,30 +1,31 @@
-#!/usr/bin/env bash
-# ╔══════════════════════════════════════════════════════════════╗
-# ║          Learning Repo — Start Test Dashboard                ║
-# ╚══════════════════════════════════════════════════════════════╝
-set -euo pipefail
+#!/bin/bash
+# Learning Repo -- Start Test Dashboard
+set -e
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-TOOLS_DIR="$ROOT/.tools"
-NODE_BIN="$TOOLS_DIR/node/bin"
+ROOT="$(cd "$(dirname "$0")" && pwd)"
 DASHBOARD="$ROOT/test-dashboard"
 
-# Add bundled Node to PATH if present
-if [ -d "$NODE_BIN" ]; then
-  export PATH="$NODE_BIN:$PATH"
+# Find npm: prefer system npm, fall back to bundled
+if command -v npm >/dev/null 2>&1; then
+    NPM="$(command -v npm)"
+elif [ -f "$ROOT/.tools/node/bin/npm" ]; then
+    NPM="$ROOT/.tools/node/bin/npm"
+    export PATH="$ROOT/.tools/node/bin:$PATH"
+else
+    echo "[ERROR] npm not found. Run ./install.sh first."
+    exit 1
 fi
 
-# Check dashboard is set up
 if [ ! -d "$DASHBOARD/node_modules" ]; then
-  echo "❌  Dashboard not set up. Run ./install.sh first."
-  exit 1
+    echo "[ERROR] Dashboard not set up. Run ./install.sh first."
+    exit 1
 fi
 
 echo ""
-echo "  🚀  Starting Test Dashboard…"
-echo "  📡  URL: http://localhost:3333"
-echo "  🛑  Press Ctrl+C to stop"
+echo "  Starting Test Dashboard..."
+echo "  URL: http://localhost:3333"
+echo "  Press Ctrl+C to stop"
 echo ""
 
 cd "$DASHBOARD"
-exec "$NODE_BIN/npm" run dev
+exec "$NPM" run dev
