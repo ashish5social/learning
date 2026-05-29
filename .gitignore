@@ -1,2 +1,34 @@
-#sf-playwright-tests/config.properties
-#sf-selenium-tests/src/test/resources/config.properties
+# Credentials — NEVER commit
+config.properties
+*.properties
+.env
+.env.*
+
+# Bundled tools (downloaded by install.sh)
+.tools/
+sf-selenium-tests/jdk/
+sf-playwright-tests/venv/
+sf-selenium-tests/target/
+
+# Dashboard artifacts
+test-dashboard/node_modules/
+test-dashboard/.next/
+test-dashboard/data/
+
+# macOS
+.DS_Store
+**/.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Test artifacts
+screenshots/
+allure-results/
+coverage-report/
+*.log
+
+# Java
+*.class

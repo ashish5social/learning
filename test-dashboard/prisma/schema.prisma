@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../data/dashboard.db"
+}
+
+model TestRun {
+  id          String       @id @default(cuid())
+  framework   String       // "python" | "java"
+  runType     String       // "api" | "ui" | "all"
+  testFilter  String?      // specific test name / file / mark
+  status      String       @default("queued") // "queued"|"running"|"passed"|"failed"|"error"
+  startedAt   DateTime     @default(now())
+  completedAt DateTime?
+  durationMs  Int?
+  totalTests  Int?
+  passed      Int?
+  failed      Int?
+  skipped     Int?
+  errorMsg    String?
+  results     TestResult[]
+}
+
+model TestResult {
+  id        String   @id @default(cuid())
+  runId     String
+  name      String
+  nodeid    String?
+  status    String   // "passed" | "failed" | "skipped" | "error"
+  durationMs Int?
+  errorMsg  String?
+  stdout    String?
+  run       TestRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
+}
